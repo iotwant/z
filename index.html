@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI未来领袖培养计划 | 1336N AI-STEM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* 导航栏 */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        /* Hero区域 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 5% 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            animation: slideDown 1s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: slideUp 1s ease 0.3s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease 0.6s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 内容区域 */
+        .section {
+            padding: 80px 5%;
+            background: white;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* 核心理念卡片 */
+        .concepts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .concept-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .concept-card i {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .concept-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        /* 课程特色 */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            transform: translateX(5px);
+        }
+
+        .feature-item h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        /* 图片展示区 */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 2rem 1.5rem 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* 联系方式 */
+        .contact-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 600px;
+            margin: 0 auto;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .contact-card h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+        }
+
+        .wechat-box {
+            background: rgba(255,255,255,0.2);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        /* 页脚 */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .section {
+                padding: 60px 5%;
+            }
+
+            .concepts,
+            .features,
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 滚动动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 装饰性元素 */
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="container">
+            <div class="logo">1336N AI-STEM</div>
+            <ul>
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">核心理念</a></li>
+                <li><a href="#courses">课程体系</a></li>
+                <li><a href="#weekly">活动集锦</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero区域 -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">AI赋能 × 生涯启航</div>
+            <h1>AI未来领袖培养计划</h1>
+            <p>培育AI新时代生存力，让每个孩子都能成为未来的科技领袖</p>
+            <a href="#contact" style="display: inline-block; background: white; color: #667eea; padding: 1rem 3rem; border-radius: 30px; text-decoration: none; font-weight: bold; margin-top: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">立即咨询</a>
+        </div>
+    </section>
+
+    <!-- 核心理念 -->
+    <section id="about" class="section">
+        <h2 class="section-title">1336N核心理念</h2>
+      
+
+        <div style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); border: 2px solid #667eea; border-radius: 15px; padding: 2rem; margin: 2rem 0;">
+            <h3 style="text-align: center; margin-bottom: 1.5rem; color: #667eea; font-size: 1.8rem;">1336N体系详解</h3>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+                <div style="text-align: center; padding: 1.5rem; background: white; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 2rem; font-weight: bold;">1</div>
+                    <h4 style="color: #667eea; margin-bottom: 0.5rem;">1个梦想</h4>
+                    <p style="color: #666; font-size: 0.95rem;">发掘每个孩子的职业梦想，点亮未来</p>
+                </div>
+                
+                <div style="text-align: center; padding: 1.5rem; background: white; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 2rem; font-weight: bold;">3</div>
+                    <h4 style="color: #667eea; margin-bottom: 0.5rem;">3观</h4>
+                    <p style="color: #666; font-size: 0.95rem;">价值观 · 人生观 · 世界观<br>构建正确的认知框架</p>
+                </div>
+                
+                <div style="text-align: center; padding: 1.5rem; background: white; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 2rem; font-weight: bold;">3</div>
+                    <h4 style="color: #667eea; margin-bottom: 0.5rem;">3问</h4>
+                    <p style="color: #666; font-size: 0.95rem;">发现问题 · 分析问题 · 解决问题<br>培养批判性思维</p>
+                </div>
+                
+                <div style="text-align: center; padding: 1.5rem; background: white; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 2rem; font-weight: bold;">6</div>
+                    <h4 style="color: #667eea; margin-bottom: 0.5rem;">6维融合</h4>
+                    <p style="color: #666; font-size: 0.95rem;">Art 人文艺术<br>I 自我认知<br>Science 科学探究<br>Tech 技术应用<br>Engineering 工程实践<br>Math 数学逻辑</p>
+                </div>
+                
+                <div style="text-align: center; padding: 1.5rem; background: white; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 2rem; font-weight: bold;">N</div>
+                    <h4 style="color: #667eea; margin-bottom: 0.5rem;">N场体验</h4>
+                    <p style="color: #666; font-size: 0.95rem;">N个主题+AI · N个岗位+AI · N个工具+AI<br>多元化的AI实践体验</p>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="text-align: center; margin: 3rem 0 2rem; color: #333; font-size: 2rem;">核心理念：AI思维</h3>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto; color: #666; font-size: 1.1rem;">
+            我们致力于培养孩子在AI时代必备的核心能力，通过系统化的AI-STEM教育体系，帮助孩子建立面向未来的竞争力。
+        </p>
+
+        <div class="concepts">
+            <div class="concept-card">
+                <i class="fas fa-brain"></i>
+                <h3>AI思维培养</h3>
+                <p>理解AI技术原理，掌握与AI协作的能力，培养计算思维和创新能力</p>
+            </div>
+            <div class="concept-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>生涯规划</h3>
+                <p>通过AI模拟生涯沙盘，帮助孩子探索职业梦想，制定成长路径</p>
+            </div>
+            <div class="concept-card">
+                <i class="fas fa-rocket"></i>
+                <h3>未来领袖力</h3>
+                <p>培养领导力、创新力和解决复杂问题的能力，成为未来的科技领袖</p>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); border: 2px solid #667eea; border-radius: 15px; padding: 2rem; margin: 2rem 0;">
+            <h3 style="text-align: center; margin-bottom: 1rem; color: #667eea;">数字斌哥 · 一根藤上七个瓜 物互三网智链孪</h3>
+            <p style="text-align: center; color: #666;">
+                物联网 + XR交互及机器人 + 3D建模 + 通信网络 + 人工智能 + 区块链 + 数字孪生<br>
+                构建完整的AI技术框架，让孩子系统理解数字时代的核心技术
+            </p>
+        </div>
+    </section>
+
+    <!-- 课程体系 -->
+    <section id="courses" class="section">
+        <h2 class="section-title">丰富的课程体验</h2>
+        
+        <div class="features">
+            <div class="feature-item">
+                <h4>🎮 AI与游戏</h4>
+                <p>通过游戏化学习，让AI教育充满乐趣</p>
+            </div>
+            <div class="feature-item">
+                <h4>💭 AI与梦想</h4>
+                <p>AI助力职业规划，点亮孩子未来</p>
+            </div>
+            <div class="feature-item">
+                <h4>💼 AI与职业</h4>
+                <p>探索未来职业，提前布局人生</p>
+            </div>
+            <div class="feature-item">
+                <h4>🔧 AI工具实战</h4>
+                <p>掌握DeepSeek、Stable Diffusion等前沿工具</p>
+            </div>
+            <div class="feature-item">
+                <h4>🎨 AI创作工坊</h4>
+                <p>文字魔法、绘画咒语、魔法声音</p>
+            </div>
+            <div class="feature-item">
+                <h4>🎬 AI微电影</h4>
+                <p>从剧本到成片，全程AI辅助创作</p>
+            </div>
+        </div>
+
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=600" alt="AI教育">
+                <div class="gallery-caption">
+                    <h4>AI智能体实验室</h4>
+                    <p>与AI对话，体验自然语言处理技术的魅力</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600" alt="科技教育">
+                <div class="gallery-caption">
+                    <h4>创想画家</h4>
+                    <p>使用AI绘画工具创作独特的艺术作品</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600" alt="AI编程">
+                <div class="gallery-caption">
+                    <h4>AI编剧小大师</h4>
+                    <p>用AI创作属于自己的故事和剧本</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600" alt="未来科技">
+                <div class="gallery-caption">
+                    <h4>最终幻想</h4>
+                    <p>创作专属AI微电影，展现创意才华</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 独家特色功能 -->
+    <section class="section">
+        <h2 class="section-title">独家特色功能</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 20px;">
+                <i class="fas fa-user-astronaut" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                <h3 style="margin-bottom: 1rem;">生涯规划AI问答系统</h3>
+                <p>基于每个孩子的兴趣爱好和性格特质，个性化引导发掘梦想，制定合理的职业生涯规划</p>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 2rem; border-radius: 20px;">
+                <i class="fas fa-camera-retro" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                <h3 style="margin-bottom: 1rem;">未来职业梦想照</h3>
+                <p>生成符合孩子理想的未来职业形象照，让梦想触手可及，激励成长</p>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 2rem; border-radius: 20px;">
+                <i class="fas fa-gamepad" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                <h3 style="margin-bottom: 1rem;">豆涯模拟系统</h3>
+                <p>通过游戏化的资产表、现金流表，培养孩子的财商和规划能力</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 每周主题活动 -->
+    <section id="weekly" class="section" style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);">
+        <h2 class="section-title">每周主题活动</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; color: #666; font-size: 1.1rem;">
+            每周一个主题，深入探讨AI与世界的各种关系，培养孩子的全球视野和批判性思维
+        </p>
+
+        <!-- 主题列表 -->
+        <div id="themesContainer" style="max-width: 1200px; margin: 0 auto;">
+            <!-- 主题将通过JavaScript动态生成 -->
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="contact-section">
+        <div class="contact-card">
+            <h2>联系我们</h2>
+            <p style="margin-bottom: 2rem; opacity: 0.9;">
+                想了解更多关于AI未来领袖培养计划的信息吗？<br>
+                立即联系周老师，开启孩子的AI未来之旅！
+            </p>
+            
+            <div class="contact-info">                
+                <div class="contact-item">
+                    <i class="fab fa-weixin"></i>
+                    <span>
+                        <div class="wechat-box">
+                            手机|微信：17702342189
+                        </div>
+                    </span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>AI赋能 · 生涯启航</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2026 1336N AI-STEM | AI未来领袖培养计划 | 培育AI新时代生存力 | AI生成网站内容</p>
+        <p style="margin-top: 0.5rem; opacity: 0.7; font-size: 0.9rem;">让每个孩子都能成为未来的科技领袖</p>
+    </footer>
+
+    <script>
+        // 滚动动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 导航栏背景变化
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(255, 255, 255, 0.98)';
+                nav.style.boxShadow = '0 2px 30px rgba(0,0,0,0.15)';
+            } else {
+                nav.style.background = 'rgba(255, 255, 255, 0.95)';
+                nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // 主题管理功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化数据
+            initThemes();
+        });
+
+        // 初始化主题数据
+        function initThemes() {
+            // 清空现有主题
+            saveThemes([]);
+            
+            // 从文件夹结构生成主题
+            generateThemesFromFolders();
+        }
+        
+        // 从文件夹结构生成主题
+        function generateThemesFromFolders() {
+            const folders = [
+                {
+                    name: '2026年01月05日从海南封关到TMS与路径规划算法',
+                    files: [
+                        '01.jpg',
+                        'Weixin Image_2026-03-09_202551_943.jpg',
+                        'Weixin Image_2026-03-09_202604_484.jpg',
+                        'Weixin Image_2026-03-09_202608_265.jpg',
+                        'Weixin Image_2026-03-09_202612_204.jpg',
+                        'Weixin Image_2026-03-09_202615_659.jpg'
+                    ]
+                },
+                {
+                    name: '2026年01月12日AI时代战争与和平',
+                    files: [
+                        'Weixin Image_2026-03-09_202442_787.jpg',
+                        'Weixin Image_2026-03-09_202451_139.jpg',
+                        'Weixin Image_2026-03-09_202454_857.jpg',
+                        'Weixin Image_2026-03-09_202458_698.jpg',
+                        'Weixin Image_2026-03-09_202505_898.jpg',
+                        'Weixin Image_2026-03-09_202510_116.jpg',
+                        'Weixin Image_2026-03-09_202513_777.jpg'
+                    ]
+                },
+                {
+                    name: '2026年01月19日寻找你的宝藏——钱与信用',
+                    files: [
+                        '01.jpg',
+                        'Weixin Image_2026-03-09_202345_759.jpg',
+                        'Weixin Image_2026-03-09_202357_164.jpg',
+                        'Weixin Image_2026-03-09_202400_762.jpg',
+                        'Weixin Image_2026-03-09_202403_962.jpg',
+                        'Weixin Image_2026-03-09_202407_510.jpg'
+                    ]
+                },
+                {
+                    name: '2026年01月26日人工智能，外星人与神',
+                    files: [
+                        '01.jpg',
+                        'Weixin Image_2026-03-09_202202_905.jpg',
+                        'Weixin Image_2026-03-09_202215_536.jpg',
+                        'Weixin Image_2026-03-09_202220_062.jpg',
+                        'Weixin Image_2026-03-09_202224_297.jpg',
+                        'Weixin Image_2026-03-09_202228_721.jpg',
+                        'Weixin Image_2026-03-09_202232_582.jpg',
+                        'Weixin Image_2026-03-09_202236_118.jpg',
+                        'Weixin Image_2026-03-09_202239_617.jpg'
+                    ]
+                },
+                {
+                    name: '2026年03月07日从美伊战争看AI的战争与和平',
+                    files: [
+                        'Weixin Image_2026-03-09_202007_730.jpg',
+                        'Weixin Image_2026-03-09_202012_383.jpg',
+                        'Weixin Image_2026-03-09_202016_433.jpg',
+                        'Weixin Image_2026-03-09_202020_050.jpg',
+                        'Weixin Image_2026-03-09_202024_505.jpg',
+                        'Weixin Image_2026-03-09_202028_281.jpg',
+                        'Weixin Image_2026-03-09_202031_537.jpg',
+                        'Weixin Image_2026-03-09_202037_372.jpg',
+                        'Weixin Image_2026-03-09_202041_493.jpg',
+                        'Weixin Image_2026-03-09_202057_382.jpg'
+                    ]
+                }
+            ];
+            
+            const themes = [];
+            
+            folders.forEach(folder => {
+                // 提取日期和标题
+                const match = folder.name.match(/(\d{4}年\d{2}月\d{2}日)(.+)/);
+                if (match) {
+                    const [, dateStr, title] = match;
+                    // 转换日期格式为YYYY-MM-DD
+                    const date = dateStr.replace(/年|月/g, '-').replace('日', '');
+                    
+                    // 查找海报图片（01.jpg）
+                    const posterFile = folder.files.find(file => file === '01.jpg');
+                    const poster = posterFile ? `${folder.name}/${posterFile}` : '';
+                    
+                    // 提取活动图片（排除海报）
+                    const photos = folder.files
+                        .filter(file => file !== '01.jpg')
+                        .map(file => `${folder.name}/${file}`);
+                    
+                    // 创建主题对象
+                    const theme = {
+                        id: Date.now().toString() + Math.random().toString(36).substr(2, 9),
+                        title: title,
+                        date: date,
+                        location: '重庆数字经济产业园',
+                        content: `本次活动主题：${title}`,
+                        poster: poster,
+                        photos: photos
+                    };
+                    
+                    themes.push(theme);
+                }
+            });
+            
+            // 按日期倒序排序
+            themes.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            saveThemes(themes);
+            renderThemes(themes);
+        }
+
+        // 从本地存储获取主题数据
+        function getThemes() {
+            const themes = localStorage.getItem('weeklyThemes');
+            return themes ? JSON.parse(themes) : [];
+        }
+
+        // 保存主题数据到本地存储
+        function saveThemes(themes) {
+            localStorage.setItem('weeklyThemes', JSON.stringify(themes));
+        }
+
+        // 渲染主题列表
+        function renderThemes(themes) {
+            const container = document.getElementById('themesContainer');
+            container.innerHTML = '';
+
+            // 按日期倒序排序
+            themes.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            themes.forEach(theme => {
+                const themeElement = createThemeElement(theme);
+                container.appendChild(themeElement);
+            });
+        }
+
+        // 创建主题元素
+        function createThemeElement(theme) {
+            const element = document.createElement('div');
+            element.style.cssText = `
+                background: white;
+                border-radius: 20px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                margin-bottom: 3rem;
+                overflow: hidden;
+                animation: fadeIn 0.5s ease;
+            `;
+
+            const dateStr = new Date(theme.date).toLocaleDateString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            });
+
+            element.innerHTML = `
+                <div style="padding: 2rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+                        <h3 style="color: #667eea; font-size: 1.8rem; margin: 0;">🎯 ${theme.title}</h3>
+                    </div>
+                    <p style="color: #666; margin-bottom: 1rem;">
+                        <strong>活动时间：</strong>${dateStr}<br>
+                        <strong>活动地点：</strong>${theme.location}
+                    </p>
+                    <p style="color: #666; line-height: 1.6; margin-bottom: 1.5rem;">${theme.content}</p>
+                    
+                    ${theme.poster ? `
+                        <div style="margin-bottom: 2rem;">
+                            <h4 style="color: #333; margin-bottom: 1rem;">主题海报</h4>
+                            <div style="text-align: center;">
+                                <img src="${theme.poster}" alt="${theme.title}" style="max-width: 300px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                            </div>
+                        </div>
+                    ` : ''}
+                    
+                    ${theme.photos && theme.photos.length > 0 ? `
+                        <div>
+                            <h4 style="color: #333; margin-bottom: 1rem;">活动照片</h4>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                                ${theme.photos.map(photo => `
+                                    <div style="overflow: hidden; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                                        <img src="${photo}" alt="活动照片" style="width: 100%; height: 150px; object-fit: cover;">
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            return element;
+        }
+
+
+    </script>
+</body>
+</html>
